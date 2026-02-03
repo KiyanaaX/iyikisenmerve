@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merve'ye Özel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 80%;
+        }
+
+        .text-box {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 2.5rem;
+            color: #880e4f;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            margin-bottom: 50px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .btn {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+            transition: transform 0.2s, background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .btn:hover {
+            background-color: #ad1457;
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .paw-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Sayfa geçiş efekti */
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="text-display" class="text-box">
+        Merve iyi ki varsın
+    </div>
+    
+    <button id="next-btn" class="btn" onclick="nextPage()">
+        <span id="btn-text">Seni çok seviyorum</span>
+        <i class="fa-solid fa-paw paw-icon"></i>
+    </button>
+</div>
+
+<script>
+    const pages = [
+        { text: "Merve iyi ki varsın", btn: "Seni çok seviyorum" },
+        { text: "Biliyorum sana stres yarattım", btn: "Devam et..." },
+        { text: "Hatamın farkındayım ama onarıcam", btn: "Söz veriyorum" },
+        { text: "Sakin ve güvenli durmam gerektiğini biliyorum", btn: "Anlıyorum" },
+        { text: "Bahane saymak hiç istemiyorum", btn: "Çünkü..." },
+        { text: "Tek neden seni kaybetmekten korkmak", btn: "Buna inan" },
+        { text: "Ama ne olursa olsun sakin olmaya", btn: "Ve..." },
+        { text: "stresten ve diğer her şeyden seni korumaya devam edicem", btn: "Sözüm söz" },
+        { text: "Hep yanındayım Mevim ve Hep yanında olmak istiyorum", btn: "Son olarak..." },
+        { text: "Allahın izniyle", btn: "Seni Seviyorum ❤️" }
+    ];
+
+    let currentPage = 0;
+
+    function nextPage() {
+        const textDisplay = document.getElementById('text-display');
+        const btnText = document.getElementById('btn-text');
+
+        if (currentPage < pages.length - 1) {
+            // Animasyon için sınıf ekle
+            textDisplay.classList.add('fade-out');
+
+            setTimeout(() => {
+                currentPage++;
+                textDisplay.innerText = pages[currentPage].text;
+                btnText.innerText = pages[currentPage].btn;
+                
+                // Animasyonu geri al
+                textDisplay.classList.remove('fade-out');
+                
+                // Son sayfada butonu gizle ya da değiştir istersen
+                if (currentPage === pages.length - 1) {
+                    document.getElementById('next-btn').style.background = "#4a148c";
+                }
+            }, 500);
+        } else {
+            // Başa dönmek istersen:
+            currentPage = -1;
+            nextPage();
+        }
+    }
+</script>
+
+</body>
+</html>
